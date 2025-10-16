@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 import Cookies from "js-cookie";
 
-export default function PublitRoute({
+export default function PublicRoute({
   children,
 }: {
   children: React.ReactNode;
@@ -28,9 +28,5 @@ export default function PublitRoute({
 
   if (token && isClient) return null;
 
-  return (
-    <>
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

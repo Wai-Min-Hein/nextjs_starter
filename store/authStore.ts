@@ -2,8 +2,17 @@ import Cookies from "js-cookie";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import { PermissionsInterface } from "@/types/role";
-import { AdminInterface } from "@/types/user";
+
+interface AdminInterface {
+  _id:string
+  role: {
+    _id:string
+  }
+}
+
+export interface PermissionsInterface {
+  _id:string
+}
 
 interface AuthState {
   admin: AdminInterface | null;

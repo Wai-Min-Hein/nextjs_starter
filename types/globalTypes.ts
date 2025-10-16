@@ -4,3 +4,7 @@ export interface Pagination {
   page: number;
   limit: number;
 }
+
+export interface TestIntrface {
+  test?:string
+}

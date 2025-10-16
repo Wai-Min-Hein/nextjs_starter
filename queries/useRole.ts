@@ -6,9 +6,9 @@ import { AxiosError } from "axios";
 import toast from "react-hot-toast";
 
 import { ErrorResponseInterface } from "@/types/error";
-import { UpdateRoleApiRequest } from "@/types/role";
 
 import { handleApiError } from "@/utils/showErrorToast";
+import { TestIntrface } from "@/types/globalTypes";
 
 export const useGetAllRoles = () => {
   return useQuery({
@@ -61,7 +61,7 @@ export const usePostRole = () => {
   return useMutation({
     mutationFn: RolesServices.createRole,
     onSuccess: (data) => {
-      toast(data.message);
+      toast("data.message");
       queryClient.invalidateQueries({ queryKey: ["roles"] });
     },
     onError: (error: AxiosError<ErrorResponseInterface>) => {
@@ -80,10 +80,10 @@ export const useUpdateRole = () => {
       payload,
     }: {
       id: string;
-      payload: UpdateRoleApiRequest;
+      payload: TestIntrface;
     }) => RolesServices.updateRole(id, payload),
     onSuccess: (data) => {
-      toast(data.message);
+      toast("data.message");
       queryClient.invalidateQueries({ queryKey: ["roles"] });
       router.push("/dashboard/role");
     },

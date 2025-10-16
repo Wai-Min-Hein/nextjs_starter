@@ -3,7 +3,7 @@ import Cookies from "js-cookie";
 import toast from "react-hot-toast";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "https://mvs-b.cbs.com.mm";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 export const openWriteClient = axios.create({
   baseURL: API_BASE_URL,

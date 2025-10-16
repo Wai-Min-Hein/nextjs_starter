@@ -26,7 +26,7 @@ export default function PrivateRoute({
 
   useEffect(() => {
     if (!permissions && userPermissions) {
-      setPermissions(userPermissions);
+      // setPermissions(userPermissions);
     }
     setIsClient(true);
   }, [permissions, userPermissions, setPermissions]);

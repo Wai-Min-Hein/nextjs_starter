@@ -2,7 +2,7 @@
 
 import { Toaster } from "react-hot-toast";
 
-import PublitRoute from "@/components/ui/routes/publicRoutes";
+import PublicRoute from "@/components/ui/routes/publicRoutes";
 
 export default function DashboardLayout({
   children,
@@ -10,9 +10,9 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <PublitRoute>
+    <PublicRoute>
       <Toaster />
       {children}
-    </PublitRoute>
+    </PublicRoute>
   );
 }

@@ -28,8 +28,8 @@ const notoSans = Noto_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "New Style Dashboard",
-  description: "New Style Dashboard",
+  title: "Next js",
+  description: "Next js",
 };
 
 export default function RootLayout({

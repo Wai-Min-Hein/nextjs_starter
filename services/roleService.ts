@@ -1,18 +1,12 @@
 import { readClient } from "@/client/readClient";
 import { writeClient } from "@/client/writeClient";
 import { ROLE } from "@/constant/ednpoint";
+import { TestIntrface } from "@/types/globalTypes";
 
-import {
-  GetAllRoleApiResponse,
-  GetAllRoleNamesApiResponse,
-  GetSingleRoleApiResponse,
-  PostRoleApiResponse,
-  UpdateRoleApiRequest,
-} from "@/types/role";
 import { formatDateString } from "@/utils/formatDate";
 
 export const RolesServices = {
-  getAllRoles: async (): Promise<GetAllRoleApiResponse> => {
+  getAllRoles: async (): Promise<TestIntrface> => {
   
     const { data } = await readClient.get(
           `${ROLE}`
@@ -27,7 +21,7 @@ export const RolesServices = {
   type?: string;
   createdAfter?: Date;
   createdBefore?: Date;
-}): Promise<GetAllRoleApiResponse> => {
+}): Promise<TestIntrface> => {
   const params: Record<string, string> = {
         page: String(filters.page),
         limit: String(filters.limit),
@@ -48,27 +42,27 @@ export const RolesServices = {
 
     return data;
   },
-  getAllRoleNames: async (): Promise<GetAllRoleNamesApiResponse> => {
+  getAllRoleNames: async (): Promise<TestIntrface> => {
     const { data } = await readClient.get(`${ROLE}/name`);
 
     return data;
   },
-  getSingleRole: async (id: string): Promise<GetSingleRoleApiResponse> => {
+  getSingleRole: async (id: string): Promise<TestIntrface> => {
     const { data } = await readClient.get(`${ROLE}/${id}`);
     return data;
   },
 
   createRole: async (payload: {
     name: string;
-  }): Promise<PostRoleApiResponse> => {
+  }): Promise<TestIntrface> => {
     const { data } = await writeClient.post(ROLE, payload);
     return data;
   },
 
   updateRole: async (
     id: string,
-    payload: UpdateRoleApiRequest
-  ): Promise<PostRoleApiResponse> => {
+    payload: TestIntrface
+  ): Promise<TestIntrface> => {
     const { data } = await writeClient.patch(`${ROLE}/${id}`, payload);
     return data;
   },
